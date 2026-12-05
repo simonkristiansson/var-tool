@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "var-tool"
+version = "0.1.0"
+description = "Draw VAR-style offside lines on football frames"
+requires-python = ">=3.10"
+dependencies = ["opencv-python>=4.8", "numpy>=1.24", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+var-tool = "var_tool.cli:main"
+
+[tool.setuptools]
+packages = ["var_tool"]
