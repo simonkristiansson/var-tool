@@ -66,3 +66,18 @@ def test_state_flow_and_render():
     assert out.shape == frame.shape and not np.array_equal(out, frame)
     st.undo()
     assert len(st.players) == 1 and st.next_role == "defender"
+
+
+def test_video_read_frame(tmp_path):
+    import cv2
+    from var_tool import video
+
+    path = str(tmp_path / "clip.avi")
+    vw = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 25, (64, 48))
+    for i in range(5):
+        vw.write(np.full((48, 64, 3), i * 50, np.uint8))
+    vw.release()
+    assert video.is_video(path) and video.is_video("A.MOV") and not video.is_video("a.png")
+    cap = cv2.VideoCapture(path)
+    f = video.read_frame(cap, 3)
+    assert f is not None and abs(int(f.mean()) - 150) < 10

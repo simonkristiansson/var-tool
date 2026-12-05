@@ -42,7 +42,7 @@ def from_clipboard() -> np.ndarray:
     return _pil_to_bgr(data)
 
 
-def capture_screen(interactive: bool = True, delay: float = 0.0, display: int = 0) -> np.ndarray:
+def capture_screen(interactive: bool = True, delay: float = 0.0, display: int = 0, window: bool = False) -> np.ndarray:
     """Take a screenshot.
 
     macOS: uses the built-in `screencapture`. With interactive=True you drag a
@@ -61,7 +61,9 @@ def capture_screen(interactive: bool = True, delay: float = 0.0, display: int = 
         fd, path = tempfile.mkstemp(suffix=".png", prefix="var-")
         os.close(fd)
         args = ["screencapture", "-x"]
-        if interactive:
+        if window:
+            args += ["-i", "-W", "-o"]  # click a window to capture just it
+        elif interactive:
             args.append("-i")
         elif display:
             args.append(f"-D{display}")

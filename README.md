@@ -27,6 +27,8 @@ var-tool --capture --full --delay 3   # whole main screen after 3 s
 var-tool --capture --full --display 2 # whole second monitor
 var-tool --clipboard            # after Cmd+Ctrl+Shift+4
 var-tool path/to/frame.png      # any screenshot or saved frame
+var-tool --capture --window     # click the browser window to capture it
+var-tool clip.mov               # step through a screen recording, Enter = use frame
 var-tool examples/sample-frame.png    # try it on the bundled sample
 ```
 
@@ -82,6 +84,12 @@ help, in order:
    restart Firefox.
 3. **Safari** always plays protected video through FairPlay's protected path,
    so it will stay black. Use Chrome or Firefox for this.
+
+4. **Record a short clip instead of a screenshot.** If a screen-share or
+   recording app (Discord, OBS, macOS Cmd+Shift+5 > Record) shows the video,
+   record a few seconds around the moment, then `var-tool clip.mov` and step to
+   the exact frame with `,` `.` (one frame) and `[` `]` (ten frames), Enter to
+   use it.
 
 If Viaplay still shows black, the service is requiring hardware-level
 protection for that stream and screen capture won't work on it. You can
