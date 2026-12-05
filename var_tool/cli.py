@@ -4,6 +4,7 @@
     var-tool --clipboard        use the image on the clipboard
     var-tool --capture          drag to select a region of the screen (macOS)
     var-tool --capture --delay 3 --full   full screen after 3 s
+    var-tool --capture --full --display 2 second monitor
 """
 from __future__ import annotations
 
@@ -19,6 +20,8 @@ def main(argv=None) -> int:
     src.add_argument("--clipboard", action="store_true", help="use the image on the clipboard")
     src.add_argument("--capture", action="store_true", help="take a screenshot now")
     ap.add_argument("--full", action="store_true", help="with --capture: whole screen instead of a region")
+    ap.add_argument("--display", type=int, default=1,
+                    help="with --capture --full: monitor number (1 = main, 2 = second, 0 = all)")
     ap.add_argument("--delay", type=float, default=0, help="with --capture: wait N seconds first")
     ap.add_argument("--out", default="~/Desktop", help="folder for saved images (default ~/Desktop)")
     ap.add_argument("--version", action="version", version=__version__)
@@ -29,7 +32,7 @@ def main(argv=None) -> int:
     elif args.clipboard:
         img = capture.from_clipboard()
     else:
-        img = capture.capture_screen(interactive=not args.full, delay=args.delay)
+        img = capture.capture_screen(interactive=not args.full, delay=args.delay, display=args.display)
 
     from var_tool.app import App
 

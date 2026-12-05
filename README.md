@@ -23,7 +23,8 @@ project in editable mode, so upgrade pip first. Python 3.9 or newer works.
 
 ```bash
 var-tool --capture              # drag a box around the video (Space = pick a window)
-var-tool --capture --full --delay 3   # whole screen after 3 s
+var-tool --capture --full --delay 3   # whole main screen after 3 s
+var-tool --capture --full --display 2 # whole second monitor
 var-tool --clipboard            # after Cmd+Ctrl+Shift+4
 var-tool path/to/frame.png      # any screenshot or saved frame
 var-tool examples/sample-frame.png    # try it on the bundled sample

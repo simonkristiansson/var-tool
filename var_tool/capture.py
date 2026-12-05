@@ -42,12 +42,15 @@ def from_clipboard() -> np.ndarray:
     return _pil_to_bgr(data)
 
 
-def capture_screen(interactive: bool = True, delay: float = 0.0) -> np.ndarray:
+def capture_screen(interactive: bool = True, delay: float = 0.0, display: int = 0) -> np.ndarray:
     """Take a screenshot.
 
     macOS: uses the built-in `screencapture`. With interactive=True you drag a
     region (press Space to pick a whole window). Without it the main display is
     captured after `delay` seconds, handy for switching back to the browser.
+    `display` (1 = main, 2 = second monitor, ...) picks the monitor for a
+    full-screen capture; 0 grabs every monitor. Interactive region selection
+    works on any monitor.
     Other platforms: full-screen grab through Pillow.
     """
     if delay:
@@ -60,6 +63,8 @@ def capture_screen(interactive: bool = True, delay: float = 0.0) -> np.ndarray:
         args = ["screencapture", "-x"]
         if interactive:
             args.append("-i")
+        elif display:
+            args.append(f"-D{display}")
         args.append(path)
         subprocess.run(args, check=False)
         if not os.path.exists(path) or os.path.getsize(path) == 0:
@@ -73,7 +78,7 @@ def capture_screen(interactive: bool = True, delay: float = 0.0) -> np.ndarray:
     else:
         from PIL import ImageGrab
 
-        img = _pil_to_bgr(ImageGrab.grab())
+        img = _pil_to_bgr(ImageGrab.grab(all_screens=True))
 
     warn_if_blacked_out(img)
     return img
