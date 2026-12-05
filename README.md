@@ -12,8 +12,12 @@ goal line in the correct perspective, like the broadcast VAR graphics.
 cd ~/code/var-tool
 python3 -m venv .venv
 source .venv/bin/activate
+pip install --upgrade pip
 pip install -e .
 ```
+
+The macOS system Python ships an old pip (21.x) that can't install this
+project in editable mode, so upgrade pip first. Python 3.9 or newer works.
 
 ## Run
 
