@@ -10,6 +10,7 @@ const lctx = loupeEl.getContext('2d');
 
 const COL = { attacker: '#e62828', defender: '#1e8ce6', calib: '#ffdc00', onside: '#2fbf5b' };
 const HIT_RADIUS = 14; // screen px
+const JPEG_QUALITY = 0.9; // saved images: ~10x smaller than PNG, no visible loss
 
 // ---- state -------------------------------------------------------------
 
@@ -593,7 +594,7 @@ function exportCanvas() {
 function stamp() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
-  return `var-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
+  return `var-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.jpg`;
 }
 
 function save() {
@@ -604,8 +605,8 @@ function save() {
     a.download = stamp();
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    toast(`Saved ${a.download}`);
-  }, 'image/png');
+    toast(`Saved ${a.download} (${(blob.size / 1e6).toFixed(1)} MB)`);
+  }, 'image/jpeg', JPEG_QUALITY);
 }
 
 async function copyResult() {
@@ -615,7 +616,7 @@ async function copyResult() {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
     toast('Copied to the clipboard.');
   } catch {
-    toast("Couldn't copy in this browser. Use Save PNG instead.", true);
+    toast("Couldn't copy in this browser. Use Save instead.", true);
   }
 }
 

@@ -9,7 +9,7 @@ goal line in the correct perspective, like the broadcast VAR graphics.
 ## In the browser
 
 `docs/` holds a web version that needs no install: open a screenshot (or drop
-or paste one), calibrate, click the players, save the PNG. Everything runs in
+or paste one), calibrate, click the players, save the image (JPEG, to keep it small). Everything runs in
 the browser; images are never uploaded.
 
 - Online: https://simonkristiansson.github.io/var-tool/ (GitHub Pages, served
