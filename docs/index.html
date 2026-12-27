@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAR tool</title>
+<meta name="description" content="Draw VAR-style offside lines on a football frame, in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand">VAR<span>tool</span></div>
+
+  <div class="group">
+    <button id="btnOpen" title="Open an image (O)">Open</button>
+    <button id="btnPaste" title="Paste an image from the clipboard (⌘V)">Paste</button>
+  </div>
+
+  <div class="seg" id="segMethod" title="Calibration method (M)">
+    <button data-v="vp">Two lines</button><button data-v="rect">Box corners</button>
+  </div>
+
+  <div class="seg" id="segBox" title="Which box the corners belong to (B)">
+    <button data-v="penalty">Penalty area</button><button data-v="goal">Goal area</button>
+  </div>
+
+  <div class="seg" id="segRole" title="Who the next click is (A / D)">
+    <button data-v="attacker" class="att">Attacker</button><button data-v="defender" class="def">Defender</button>
+  </div>
+
+  <div class="group">
+    <button id="btnUndo" title="Undo last point (Z)">Undo</button>
+    <button id="btnReset" title="Clear all points (R)">Reset</button>
+    <button id="btnMarks" title="Hide or show calibration marks (X)">Hide marks</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="group">
+    <button id="btnHelp" title="Help (H)">Help</button>
+    <button id="btnCopy" title="Copy result to the clipboard">Copy</button>
+    <button id="btnSave" class="primary" title="Download a clean PNG (S)">Save PNG</button>
+  </div>
+</header>
+
+<div id="prompt"></div>
+
+<main id="stage">
+  <canvas id="view"></canvas>
+  <canvas id="loupe" hidden></canvas>
+  <div id="verdict" hidden></div>
+
+  <div id="zoomCtl" hidden>
+    <button id="zOut" title="Zoom out (−)">−</button>
+    <button id="zFit" title="Fit to window (F)">Fit</button>
+    <button id="zIn" title="Zoom in (+)">+</button>
+  </div>
+
+  <div id="empty">
+    <div class="card">
+      <h1>Draw the offside line</h1>
+      <p>Open a screenshot of the moment. You mark which
+        pitch lines are which, click the players, and the tool draws lines parallel
+        to the goal line in the right perspective.</p>
+      <div class="actions">
+        <button class="primary" id="eOpen">Open image</button>
+        <button id="eSample">Try the sample</button>
+      </div>
+      <p class="small">Or drop a file here, or paste with ⌘V / Ctrl+V.<br>
+        Everything runs in your browser. Nothing is uploaded.</p>
+    </div>
+  </div>
+</main>
+
+<div id="help" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><strong>How to use it</strong><button class="x" data-close aria-label="Close">×</button></div>
+    <ol>
+      <li><b>Calibrate with 4 clicks.</b>
+        <em>Two lines</em>: two points on the goal line, then two points on another line parallel to it
+        (18-yard or 6-yard line). Pick points far apart.
+        <em>Box corners</em>: the 4 corners of the penalty area (or goal area): the two on the goal line
+        first, then the front corner in front of corner 2, then the one in front of corner 1. This mode
+        also measures the gap in centimetres.</li>
+      <li><b>Click the players.</b> Click the grass straight below the attacker's furthest body part that can
+        score (foot, knee, shoulder), then the same for the second-last defender.</li>
+      <li><b>Fine-tune.</b> Drag any point. Zoom with the scroll wheel or pinch, pan with right-drag or
+        Space + drag. The loupe shows a close-up under the cursor.</li>
+      <li><b>Save.</b> Save PNG downloads a clean image without the calibration marks.</li>
+    </ol>
+    <table class="keys">
+      <tr><td>M</td><td>switch method</td><td>B</td><td>penalty / goal area</td></tr>
+      <tr><td>A / D</td><td>next is attacker / defender</td><td>Z</td><td>undo</td></tr>
+      <tr><td>R</td><td>reset points</td><td>X</td><td>hide calibration</td></tr>
+      <tr><td>L</td><td>loupe on / off</td><td>F</td><td>fit to window</td></tr>
+      <tr><td>O</td><td>open image</td><td>V</td><td>paste</td></tr>
+      <tr><td>S</td><td>save PNG</td><td>H</td><td>help</td></tr>
+    </table>
+    <p class="small"><b>Accuracy.</b> The line is on the ground: for a shoulder, click the grass beneath it.
+      Calibrate with lines near the players. Treat anything within about 10 cm as too close to call.</p>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

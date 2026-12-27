@@ -6,6 +6,20 @@ goal line in the correct perspective, like the broadcast VAR graphics.
 
 ![example](examples/sample-result.png)
 
+## In the browser
+
+`docs/` holds a web version that needs no install: open a screenshot (or drop
+or paste one), calibrate, click the players, save the PNG. Everything runs in
+the browser; images are never uploaded.
+
+- Online: https://simonkristiansson.github.io/var-tool/ (GitHub Pages, served
+  from the `docs/` folder on `main`)
+- Locally: `python3 -m http.server -d docs 8000`, then open http://localhost:8000
+
+Same keys and both calibration methods as the desktop tool, plus scroll/pinch to
+zoom and right-drag or Space+drag to pan. Geometry tests for the web version:
+`node tests/geometry.test.mjs`.
+
 ## Install (macOS)
 
 ```bash
